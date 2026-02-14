@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ramzan Mubarak 🌙</title>
+<style>
+    body {
+        background-color: #ffe6f0;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        font-size: 50px;
+        color: #ff3366;
+        margin-top: 20px;
+    }
+
+    p {
+        font-size: 22px;
+        color: #333;
+    }
+
+    #teddy-container {
+        margin-top: 50px;
+        cursor: pointer;
+    }
+
+    #teddy {
+        width: 250px;
+        transition: transform 0.5s;
+    }
+
+    #heart {
+        position: absolute;
+        top: 200px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 24px;
+        color: red;
+        display: none;
+        cursor: pointer;
+        animation: beat 1s infinite alternate;
+    }
+
+    @keyframes beat {
+        from { transform: translateX(-50%) scale(1); }
+        to { transform: translateX(-50%) scale(1.2); }
+    }
+
+    .balloon {
+        position: absolute;
+        width: 50px;
+        animation: float 3s linear forwards;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(-400px); opacity: 0; }
+    }
+
+    #blessing-popup {
+        display: none;
+        position: fixed;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: pink;
+        padding: 20px 40px;
+        border-radius: 20px;
+        font-size: 24px;
+        color: white;
+        box-shadow: 0 0 20px red;
+    }
+
+</style>
+</head>
+<body>
+
+<h1>Ramzan Mubarak 🌙</h1>
+
+<div id="teddy-container">
+    <img id="teddy" src="https://i.postimg.cc/fy1LxYFq/teddy.png" alt="Teddy">
+</div>
+
+<div id="heart">💖 Ramzan Mubarak 💖</div>
+
+<div id="blessing-popup">Duaon mein yaad rakhna 🤍</div>
+
+<script>
+const teddy = document.getElementById('teddy');
+const heart = document.getElementById('heart');
+const popup = document.getElementById('blessing-popup');
+
+teddy.addEventListener('click', () => {
+    teddy.style.transform = 'scale(0)'; // hide teddy
+    heart.style.display = 'block';
+});
+
+// On click heart → generate balloons
+heart.addEventListener('click', () => {
+    for (let i = 0; i < 10; i++) {
+        let balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.innerText = '🎈Blessings';
+        balloon.style.left = Math.random() * window.innerWidth + 'px';
+        balloon.style.animationDuration = (2 + Math.random() * 2) + 's';
+        document.body.appendChild(balloon);
+
+        setTimeout(() => {
+            balloon.remove(); // remove after animation
+        }, 3000);
+    }
+
+    // Hide heart and show blessing popup after 1 second
+    setTimeout(() => {
+        heart.style.display = 'none';
+        popup.style.display = 'block';
+    }, 1000);
+});
+</script>
+
+</body>
+</html>
